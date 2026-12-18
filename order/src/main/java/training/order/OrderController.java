@@ -28,7 +28,7 @@ public class OrderController {
         String id = UUID.randomUUID().toString();
         try {
             String result = commands.send("CREATE|" + id + "|" + amount.setScale(2).toPlainString() + "|" + order.email());
-            if ("CREATED".equals(result)) return ResponseEntity.status(201).body(Map.of("id",id,"status",result));
+            if ("CREATED".equals(result)) return ResponseEntity.ok(Map.of("id",id,"status",result));
         } catch (AmqpException ex) {
             return unavailable();
         }

@@ -28,7 +28,7 @@ docker run --rm -p 127.0.0.1:1025:1025 -p 127.0.0.1:8025:8025 axllent/mailpit
 
 ## Проверка заказа
 
-Создайте заказ. Сервис возвращает HTTP 201, статус CREATED и UUID в поле id.
+Создайте заказ. Сервис возвращает HTTP 200, статус CREATED и UUID в поле id.
 
 ```sh
 curl -i -H "Content-Type: application/json" -d '{"amount":150.25,"email":"sample@example.test"}' http://127.0.0.1:8080/order

@@ -17,7 +17,7 @@ class OrderTest {
             return "CREATED";
         });
         var result = controller.create(new OrderController.Request(new BigDecimal("12.5"), "a@example.test"));
-        assertEquals(201, result.getStatusCode().value());
+        assertEquals(200, result.getStatusCode().value());
         UUID.fromString(result.getBody().get("id"));
     }
 
